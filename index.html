@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinit — Press Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-black: #0a0a0d;
+    --warm-black: #120f0e;
+    --mist: #1f1b17;
+    --gold: #c9a84c;
+    --gold-dim: #7a6b3b;
+    --gold-bright: #e8d18d;
+    --bone: #d4cdc0;
+    --ash: #8a8278;
+    --incense: #4a4030;
+    --panel-bg: rgba(18, 15, 14, 0.92);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep-black);
+    color: var(--bone);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  /* --- Banner --- */
+  .banner {
+    display: block;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* --- Layout --- */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* --- Sections --- */
+  section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--incense);
+  }
+  section:last-of-type { border-bottom: none; }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Garamond, serif;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  h1 { font-size: 48px; line-height: 1.1; margin-bottom: 8px; }
+  h2 { font-size: 30px; margin-bottom: 20px; }
+  h3 { font-size: 22px; margin-bottom: 12px; color: var(--gold-bright); }
+
+  .subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--ash);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  p { margin-bottom: 16px; }
+
+  strong { color: var(--bone); font-weight: 500; }
+
+  a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  a:hover { color: var(--gold-bright); }
+
+  blockquote {
+    border-left: 2px solid var(--gold-dim);
+    padding: 16px 24px;
+    margin: 24px 0;
+    background: var(--mist);
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 12px;
+    font-style: normal;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ash);
+  }
+
+  /* --- Factsheet table --- */
+  .factsheet {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 8px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+  }
+  .factsheet dt {
+    color: var(--ash);
+    text-align: right;
+  }
+  .factsheet dd {
+    color: var(--bone);
+  }
+
+  /* --- Links bar --- */
+  .links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .links a {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 10px 20px;
+    border: 1px solid var(--gold-dim);
+    border-radius: 3px;
+    color: var(--gold);
+    transition: all 0.2s;
+  }
+  .links a:hover {
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, 0.08);
+    color: var(--gold-bright);
+  }
+
+  /* --- Screenshot grid --- */
+  .screenshots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .screenshots figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid var(--incense);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .screenshots figure:hover { border-color: var(--gold-dim); }
+  .screenshots img {
+    width: 100%;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .screenshots figure:hover img { transform: scale(1.02); }
+  .screenshots figcaption {
+    padding: 10px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--ash);
+    background: var(--warm-black);
+  }
+
+  /* --- Lightbox --- */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 4px;
+  }
+
+  /* --- Tech list --- */
+  .tech-list {
+    list-style: none;
+    padding: 0;
+  }
+  .tech-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--incense);
+    font-size: 17px;
+  }
+  .tech-list li:last-child { border-bottom: none; }
+  .tech-list strong {
+    color: var(--gold);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* --- Trailer embed --- */
+  .trailer-embed {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid var(--incense);
+    margin-bottom: 16px;
+  }
+  .trailer-embed iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+
+  /* --- Contact --- */
+  .contact-email {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 600px) {
+    h1 { font-size: 36px; }
+    h2 { font-size: 24px; }
+    .factsheet { grid-template-columns: 1fr; gap: 4px 0; }
+    .factsheet dt { text-align: left; color: var(--gold-dim); }
+    .factsheet dd { margin-bottom: 12px; }
+    .screenshots { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<img class="banner" src="images/banner.jpeg" alt="Infinit — the AI-native RPG">
+
+<div class="container">
+
+<!-- HEADER -->
+<section>
+  <h1>Infinit</h1>
+  <div class="subtitle">Press Kit</div>
+
+  <dl class="factsheet">
+    <dt>Developer</dt>  <dd>neon (solo)</dd>
+    <dt>Location</dt>   <dd>Austin, TX</dd>
+    <dt>Release</dt>    <dd>Free alpha — live now</dd>
+    <dt>Platforms</dt>   <dd>Browser (itch.io), macOS, Windows</dd>
+    <dt>Engine</dt>      <dd>Godot 4.5</dd>
+    <dt>Backend</dt>     <dd>Python / FastAPI / PydanticAI</dd>
+    <dt>AI Models</dt>   <dd>Claude (Anthropic) + Gemini (Google)</dd>
+    <dt>Genre</dt>       <dd>AI-native narrative RPG</dd>
+    <dt>Price</dt>       <dd>Free</dd>
+  </dl>
+
+  <div class="links">
+    <a href="https://i-am-neon.itch.io/infinit">Play on itch.io</a>
+    <a href="https://youtu.be/TFdLYZIBxSM">YouTube Demo</a>
+    <a href="https://discord.gg/sq6pQ6PfVV">Discord</a>
+  </div>
+</section>
+
+<!-- DESCRIPTION -->
+<section>
+  <h2>Description</h2>
+  <p><strong>Infinit</strong> is a text-driven RPG where an AI Game Master &mdash; similar to a D&amp;D Dungeon Master &mdash; generates all narrative, dialogue, and world reactions in real time. There are no dialogue trees and no scripted paths — you type what you want to do and the world responds.</p>
+  <p>The AI doesn't just write text. It runs the game — changing the music, moving NPCs between locations, giving and removing items, and triggering cutscenes based on your actions. A separate AI agent maintains a quest journal that tracks your discoveries and decisions. When you save, another agent writes a summary of what you were doing so you can pick up where you left off.</p>
+  <p>Set in <strong>Solhai</strong>, a Himalayan fantasy world of mountain villages, ancient monasteries, and smoldering secrets. Prayer flags snap in the wind above a valley where a mysterious substance called the Flame is changing people — and a secretive order called the Thalden Council controls who gets to ask questions about it. NPCs have their own knowledge, secrets, and trust levels. A monk won't tell you the same things a smuggler will.</p>
+  <p>It plays like a cross between a visual novel and a solo D&amp;D session — anime-inspired character art, AI-generated cutscenes that reflect your actual story, and a world that remembers what you've done.</p>
+  <p>This is an early alpha from a solo developer. Things will break. The AI will occasionally hallucinate. Some responses will be brilliant and some won't. The alpha is completely free — every turn costs real money in AI inference, and the developer is covering all of it out of pocket.</p>
+</section>
+
+<!-- THE WORLD -->
+<section>
+  <h2>A hand-crafted world, not an AI-generated one</h2>
+  <p>The world of Solhai is not AI-generated. Every character, location, and mystery was written by hand, inspired by months of travel through Nepal and Bhutan &mdash; the mountain villages, the monasteries, the prayer flags, the sense that something ancient is just beneath the surface. <strong>The AI doesn't create the world &mdash; it brings a hand-crafted world to life.</strong></p>
+  <p>This means every player explores the <strong>same Solhai</strong>. The same NPCs, the same locations, the same secrets waiting to be uncovered. But every playthrough is different because the AI Game Master responds to <em>your</em> choices. One player might befriend the smuggler and learn the truth. Another might steal from him and make an enemy. Players can compare notes and discover how differently the same world reacted to their decisions.</p>
+  <p>Infinit is built to be a platform. Right now there's one world. The vision: anyone will be able to create their own &mdash; writing characters, locations, and lore that other players can explore through the same AI Game Master.</p>
+</section>
+
+<!-- WHAT'S DIFFERENT -->
+<section>
+  <h2>What makes Infinit different from AI Dungeon?</h2>
+  <p>AI Dungeon generates text in a generated world. Infinit generates a <em>game</em> inside an <em>authored</em> world. The world exists before you start playing — the AI's job is to bring it to life, not to invent it. The AI doesn't just write narrative — it issues structured commands that mechanically change the game state: moving NPCs, adjusting music, giving items, triggering illustrated cutscenes. Supporting AI agents maintain a quest journal and generate save descriptions. The result feels like a tabletop RPG session, not a chatbot conversation.</p>
+</section>
+
+<!-- QUOTE -->
+<section>
+  <h2>Developer Quote</h2>
+  <blockquote>
+    I spent months traveling through Nepal and Bhutan, and the world of Solhai grew out of that — the mountain villages, the monasteries, the prayer flags, the secrets. I wanted to build a game where you could explore a place like that the way you would in a tabletop RPG: by telling the dungeon master what you want to do, not picking from a menu. The AI doesn't create the world — it brings a hand-crafted world to life.
+    <cite>— neon</cite>
+  </blockquote>
+</section>
+
+<!-- TRAILER -->
+<section>
+  <h2>Trailer</h2>
+  <div class="trailer-embed">
+    <iframe src="https://www.youtube-nocookie.com/embed/TFdLYZIBxSM?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p>A full walkthrough of the game's AI-native features: free-form player input, real-time narrative generation, AI-controlled game state, cutscene generation, the journal system, and save summaries.</p>
+</section>
+
+<!-- SCREENSHOTS -->
+<section>
+  <h2>Screenshots</h2>
+  <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: var(--ash); margin-bottom: 20px;">Click any image to view full size. All images available for press use.</p>
+  <div class="screenshots">
+    <figure onclick="openLightbox(this)">
+      <img src="images/player_village_arrival_cutscene.png" alt="Village arrival" loading="lazy">
+      <figcaption>Arriving in the mountain village of Solhai</figcaption>
+    </figure>
+    <figure onclick="openLightbox(this)">
+      <img src="images/ani_dialogue.png" alt="Dialogue with Ani" loading="lazy">
+      <figcaption>Dialogue with Ani, the village herbalist</figcaption>
+    </figure>
+    <figure onclick="openLightbox(this)">
+      <img src="images/tenzin_dialogue.png" alt="Tenzin dialogue" loading="lazy">
+      <figcaption>Meeting Tenzin the tavern keeper</figcaption>
+    </figure>
+    <figure onclick="openLightbox(this)">
+      <img src="images/kunga_dialogue.png" alt="Kunga encounter" loading="lazy">
+      <figcaption>Tense encounter with Kunga in a smoky basement</figcaption>
+    </figure>
+    <figure onclick="openLightbox(this)">
+      <img src="images/kunga_shows_crystals_cutscene.png" alt="The Flame crystal" loading="lazy">
+      <figcaption>Kunga reveals a glowing violet crystal — the Flame</figcaption>
+    </figure>
+    <figure onclick="openLightbox(this)">
+      <img src="images/combat_gyaltsen_cutscene.png" alt="Blacksmith confrontation" loading="lazy">
+      <figcaption>Confrontation with Gyaltsen the blacksmith</figcaption>
+    </figure>
+    <figure onclick="openLightbox(this)">
+      <img src="images/sonam_beautiful_mountains_cutscene.png" alt="Mountain temple" loading="lazy">
+      <figcaption>Warden Sonam at the mountain temple overlook</figcaption>
+    </figure>
+    <figure onclick="openLightbox(this)">
+      <img src="images/journal.png" alt="Quest journal" loading="lazy">
+      <figcaption>AI-maintained quest journal</figcaption>
+    </figure>
+    <figure onclick="openLightbox(this)">
+      <img src="images/inventory.png" alt="Inventory" loading="lazy">
+      <figcaption>Inventory with narrative item descriptions</figcaption>
+    </figure>
+    <figure onclick="openLightbox(this)">
+      <img src="images/load_game_ai_gen_summary.png" alt="Save/load screen" loading="lazy">
+      <figcaption>Save/load with AI-generated summaries</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- TECH -->
+<section>
+  <h2>Technical Highlights</h2>
+  <ul class="tech-list">
+    <li><strong>Beat streaming</strong> — The AI's response is parsed into structured beats (narration, dialogue, action, cutscene) and streamed to the client as they're generated</li>
+    <li><strong>World patches</strong> — The AI emits structured commands that mechanically change game state: music, NPC locations, inventory, cutscenes</li>
+    <li><strong>Canon context</strong> — The GM receives filtered world state to stay consistent across long sessions</li>
+    <li><strong>Journal agent</strong> — A separate AI call analyzes each turn and maintains a quest journal, tracking revelations and decisions</li>
+    <li><strong>Save summarizer</strong> — A background AI agent generates natural-language save descriptions</li>
+    <li><strong>Architecture</strong> — Godot 4.5 (GDScript) client, FastAPI backend via WebSocket, Redis pub/sub streaming, PostgreSQL game state</li>
+  </ul>
+</section>
+
+<!-- BIO -->
+<section>
+  <h2>About the Developer</h2>
+  <p><strong>neon</strong> is a full-stack engineer based in Austin, TX. Infinit is a solo project combining interests in AI applications, tabletop RPGs, and game development. More projects at <a href="https://www.neon.engineer/">neon.engineer</a>.</p>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <h2>Contact</h2>
+  <p class="contact-email"><a href="mailto:tommy@vague.industries">tommy@vague.industries</a></p>
+</section>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+function openLightbox(figure) {
+  const src = figure.querySelector('img').src;
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('active');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+
+</body>
+</html>
